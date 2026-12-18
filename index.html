@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王瑞祥 · 非标设备项目管理工程师</title>
+<style>
+  :root{
+    --navy:#0C1222;
+    --navy2:#141C30;
+    --ink:#26303F;
+    --body:#3B4657;
+    --muted:#71798A;
+    --copper:#B4653F;
+    --copper-soft:#C98566;
+    --teal:#1F6F6B;
+    --cream:#F7ECE4;
+    --cream2:#FBF4EE;
+    --tagbg:#F3EFE9;
+    --line:#E7E1D8;
+    --line2:#EDE8E0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+    color:var(--body);
+    background:#D7D3CB;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;
+    margin:0 auto;
+  }
+  @media screen{
+    body{padding:26px 0;}
+    .page{box-shadow:0 10px 34px rgba(15,20,35,.22);margin:0 auto 26px;}
+  }
+  @page{size:A4;margin:0;}
+  @media print{
+    body{background:#fff;}
+    .page{margin:0;box-shadow:none;page-break-after:always;}
+    .page:last-child{page-break-after:auto;}
+  }
+
+  /* ---------- 通用 ---------- */
+  .pad{padding:0 15mm;}
+  .sec{margin-top:6.4mm;}
+  .sec:first-child{margin-top:0;}
+  .sec__head{display:flex;align-items:baseline;gap:2.5mm;border-bottom:1.4px solid var(--line);padding-bottom:1.6mm;margin-bottom:3.6mm;}
+  .sec__no{font-size:8.4pt;font-weight:800;color:var(--copper);letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+  .sec__title{font-size:13.5pt;font-weight:800;color:var(--navy);letter-spacing:.02em;}
+  .sec__en{margin-left:auto;font-size:7pt;font-weight:700;color:#A9A290;letter-spacing:.22em;text-transform:uppercase;}
+  .lead{font-size:9pt;line-height:1.72;color:var(--body);text-wrap:pretty;}
+  .lead b{color:var(--navy);font-weight:700;}
+  .lead .hl{color:var(--copper);font-weight:700;}
+
+  /* ---------- 页眉 ---------- */
+  .masthead{background:var(--navy);color:#fff;padding:14mm 15mm 9mm;position:relative;overflow:hidden;}
+  .masthead::after{content:"";position:absolute;right:-30mm;top:-30mm;width:90mm;height:90mm;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(180,101,63,.28),transparent 62%);}
+  .masthead .eyebrow{font-size:7.4pt;font-weight:700;letter-spacing:.28em;color:#C9A78F;text-transform:uppercase;}
+  .masthead h1{font-size:32pt;font-weight:800;letter-spacing:.03em;line-height:1.05;margin-top:3mm;color:#fff;position:relative;}
+  .masthead .role{margin-top:2.4mm;font-size:12pt;font-weight:700;color:#F1E6DC;letter-spacing:.04em;}
+  .masthead .role .en{color:#9AA2B4;font-weight:600;font-size:8pt;letter-spacing:.14em;margin-left:3mm;}
+  .masthead .tagline{margin-top:3mm;font-size:8.8pt;color:#C4C9D6;letter-spacing:.02em;}
+  .masthead .tagline b{color:#E9D9CB;}
+  .contact{margin-top:5mm;display:flex;flex-wrap:wrap;gap:3mm 7mm;}
+  .contact span,.contact a{display:flex;align-items:center;gap:1.6mm;font-size:8.2pt;color:#DADDE6;text-decoration:none;}
+  .contact svg{width:3.4mm;height:3.4mm;stroke:#B77A57;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+  .stats{margin-top:6mm;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.16);padding-top:4mm;}
+  .stat{padding-right:4mm;position:relative;}
+  .stat .n{font-size:16pt;font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums;}
+  .stat .n small{font-size:9pt;font-weight:700;color:var(--copper-soft);margin-left:1mm;}
+  .stat .l{margin-top:1.6mm;font-size:7.4pt;color:#AEB4C2;letter-spacing:.02em;}
+
+  /* ---------- 概述面板 ---------- */
+  .panel{background:var(--cream2);border-left:3px solid var(--copper);border-radius:6px;padding:4mm 4.6mm;}
+
+  /* ---------- 能力 ---------- */
+  .cap{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 8mm;}
+  .cap__item{display:flex;gap:2.2mm;align-items:flex-start;font-size:8.5pt;line-height:1.5;}
+  .cap__item .k{flex:none;min-width:16mm;font-weight:800;color:var(--navy);}
+  .cap__item .v{flex:1;color:var(--body);}
+  .cap__dot{flex:none;width:2mm;height:2mm;border-radius:50%;background:var(--copper);margin-top:1.55mm;}
+
+  /* ---------- 工作经历 ---------- */
+  .job{position:relative;padding-left:6mm;margin-top:4.6mm;}
+  .job:first-of-type{margin-top:0;}
+  .job::before{content:"";position:absolute;left:0;top:1.4mm;width:2.6mm;height:2.6mm;border-radius:50%;background:var(--copper);box-shadow:0 0 0 1.3mm rgba(180,101,63,.16);}
+  .job::after{content:"";position:absolute;left:1.2mm;top:5mm;bottom:-3mm;width:1px;background:var(--line);}
+  .job:last-of-type::after{display:none;}
+  .job__top{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;}
+  .job__co{font-size:10.6pt;font-weight:800;color:var(--navy);}
+  .job__role{font-size:8.8pt;font-weight:700;color:var(--copper);margin-left:2.5mm;}
+  .job__date{font-size:8pt;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  ul.bul{list-style:none;margin-top:1.8mm;}
+  ul.bul li{position:relative;padding-left:4mm;font-size:8.5pt;line-height:1.52;margin-top:1.3mm;color:var(--body);}
+  ul.bul li::before{content:"";position:absolute;left:0;top:1.55mm;width:1.5mm;height:1.5mm;border:1px solid var(--copper);border-radius:50%;}
+  ul.bul li b{color:var(--navy);font-weight:700;}
+
+  /* ---------- 项目卡 ---------- */
+  .proj{display:grid;grid-template-columns:1fr 1fr;gap:4mm;}
+  .card{background:var(--cream2);border-radius:7px;padding:3.6mm 4mm;border-top:2.5px solid var(--copper);position:relative;}
+  .card.teal{border-top-color:var(--teal);}
+  .card__no{font-size:7pt;font-weight:800;letter-spacing:.14em;color:#B9AF9F;}
+  .card h4{font-size:9.6pt;font-weight:800;color:var(--navy);line-height:1.25;margin-top:1mm;}
+  .card .role{font-size:7.2pt;font-weight:800;color:var(--copper);letter-spacing:.06em;text-transform:uppercase;margin-top:1.4mm;}
+  .card.teal .role{color:var(--teal);}
+  .card p{font-size:8pt;line-height:1.5;color:var(--body);margin-top:1.6mm;}
+  .card p b{color:var(--navy);}
+  .card p a{color:var(--copper);font-weight:700;text-decoration:none;}
+
+  /* ---------- 教育 ---------- */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
+  .edu__item{border-left:2px solid var(--line);padding-left:4mm;}
+  .edu__top{display:flex;justify-content:space-between;align-items:baseline;gap:2mm;}
+  .edu__school{font-size:10pt;font-weight:800;color:var(--navy);}
+  .edu__badge{font-size:7pt;font-weight:800;color:#fff;background:var(--teal);padding:.5mm 2mm;border-radius:10px;letter-spacing:.04em;}
+  .edu__badge.copper{background:var(--copper);}
+  .edu__deg{font-size:8.4pt;font-weight:700;color:var(--copper);margin-top:.8mm;}
+  .edu__date{font-size:7.6pt;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .edu p{font-size:8pt;line-height:1.5;color:var(--body);margin-top:1.6mm;}
+
+  /* ---------- 技能 ---------- */
+  .skillrow{display:grid;grid-template-columns:24mm 1fr;gap:3mm;align-items:start;margin-top:2.6mm;}
+  .skillrow:first-of-type{margin-top:0;}
+  .skillrow .sk{font-size:8.4pt;font-weight:800;color:var(--navy);padding-top:.4mm;}
+  .chips{display:flex;flex-wrap:wrap;gap:1.6mm;}
+  .chip{font-size:7.6pt;line-height:1;padding:1.5mm 2.6mm;border-radius:20px;background:var(--tagbg);
+    color:var(--ink);border:1px solid var(--line2);white-space:nowrap;}
+
+  /* ---------- 荣誉 / 其他 ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8mm;}
+  .mini h5{font-size:8.4pt;font-weight:800;color:var(--navy);margin-bottom:1.6mm;}
+  .mini ul{list-style:none;}
+  .mini li{position:relative;padding-left:3.6mm;font-size:8pt;line-height:1.55;color:var(--body);margin-top:1mm;}
+  .mini li::before{content:"";position:absolute;left:0;top:1.5mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--copper);}
+
+  /* ---------- 页脚 ---------- */
+  .pager{position:absolute;bottom:5.5mm;right:15mm;font-size:7.4pt;color:#B4AC9C;letter-spacing:.08em;font-variant-numeric:tabular-nums;}
+  .pager b{color:var(--copper);}
+
+  /* 续页小标 */
+  .cont{display:flex;align-items:center;gap:2.5mm;margin-bottom:2mm;}
+  .cont span{font-size:7.2pt;font-weight:800;letter-spacing:.16em;color:#A9A290;text-transform:uppercase;}
+  .cont::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* 页2 压缩留白，保证 07 完整落在 A4 内 */
+  #p2 .sec{margin-top:2.4mm;}
+  #p2 .sec__head{margin-bottom:2mm;padding-bottom:1mm;}
+  #p2 .job{margin-top:3.4mm;}
+  #p2 .job:first-of-type{margin-top:0;}
+  #p2 .proj{gap:3mm;}
+  #p2 .card{padding:3mm 3.6mm;}
+  #p2 .card p{margin-top:1.2mm;line-height:1.45;}
+  #p2 .skillrow{margin-top:1.2mm;}
+  #p2 .chips{gap:1.2mm;}
+  #p2 .chip{padding:.6mm 1.8mm;}
+  #p2 .edu p{line-height:1.42;margin-top:.8mm;font-size:7.8pt;}
+  #p2 .cont{margin-bottom:1mm;}
+  #p2 .mini li{line-height:1.42;margin-top:.4mm;}
+  #p2 ul.bul li{font-size:8.2pt;line-height:1.42;}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <header class="masthead">
+    <div class="eyebrow">Technical Project Management · Automation Equipment</div>
+    <h1>王瑞祥</h1>
+    <div class="role">非标设备项目管理工程师<span class="en">TECHNICAL LEAD → PM</span></div>
+    <div class="tagline">项目技术负责人视角 —— <b>看懂图纸 · 懂 PLC / 伺服 · 控进度 · 管成本 · 抓验收</b>，驱动非标项目按期高质量交付。</div>
+    <div class="contact">
+      <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>wangruixiang1996@outlook.com</span>
+      <a href="https://github.com/RayWang1996" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.3-6.3-2.8m12.6 5.3v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.8a5.3 5.3 0 0 0-1.4-3.7 4.9 4.9 0 0 0-.1-3.6s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C6.1 1.7 5 2.1 5 2.1a4.9 4.9 0 0 0-.1 3.6A5.3 5.3 0 0 0 3.5 9.4c0 5.3 3.2 6.5 6.2 6.8a3.4 3.4 0 0 0-.9 2.6V21"/></svg>github.com/RayWang1996</a>
+      <a href="https://blog.csdn.net/ruierx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>blog.csdn.net/ruierx</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">3.5<small>年</small></div><div class="l">非标自动化 / 智能工厂</div></div>
+      <div class="stat"><div class="n">2<small>条</small></div><div class="l">千万级产线 · 项目技术负责人</div></div>
+      <div class="stat"><div class="n">1<small>台</small></div><div class="l">复合机器人 · 公司首台套</div></div>
+      <div class="stat"><div class="n">A</div><div class="l">2024 年度绩效 · InoAI 优胜奖</div></div>
+    </div>
+  </header>
+
+  <div class="pad" style="padding-top:8mm;">
+    <!-- 01 概述 -->
+    <section class="sec">
+      <div class="sec__head"><span class="sec__no">01</span><span class="sec__title">个人概述</span><span class="sec__en">Profile</span></div>
+      <div class="panel">
+        <p class="lead">机械工程硕士，<b>3.5 年</b>非标自动化/智能工厂一线经验。以<b>「项目技术负责人」</b>身份贯穿非标项目全流程：<span class="hl">需求澄清 → 方案/选型 → 图纸评审 → 计划节点 → 成本/BOM → 采购装配 → 现场联调 → 验收交付</span>。能看懂机械/电气图纸，熟悉 PLC、伺服与工业通信，可独立判断。主导并<b>交付 2 条千万级驱动/电机自动化产线</b>，参与 GL20、岳阳标杆线、SV660-AB、PCB 测试线、Scara 装配线、KD26 等；把「AMR &amp; COBOT 复合机器人」从方案做到行业展会首秀。目标：<b>技术项目经理（TPM）/ 非标及自动化设备项目管理</b>，以「懂技术、控进度、管成本、保验收」推动按期交付。</p>
+      </div>
+    </section>
+
+    <!-- 02 核心能力 -->
+    <section class="sec">
+      <div class="sec__head"><span class="sec__no">02</span><span class="sec__title">核心能力</span><span class="sec__en">Core Strengths</span></div>
+      <div class="cap">
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">项目全流程</span><span class="v">需求/方案/图纸评审 · 节点计划 · 设计/采购/装配/调试/验收</span></div>
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">进度与交付</span><span class="v">里程碑拆解跟踪 · 现场问题闭环 · 验收标准与交付文档</span></div>
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">跨部门协同</span><span class="v">机械/电气/软件/制程/设备/质量/供应商 接口协调</span></div>
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">风险与质量</span><span class="v">FMEA · FTA · RCA · MTBF-MTTR · 预防性维护 · 复盘</span></div>
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">成本与物料</span><span class="v">电气选型 · BOM 编制审核 · 配置与物料控制</span></div>
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">文档标准化</span><span class="v">EPLAN 图纸 · BOM · 调试记录 · SOP / 工具化沉淀</span></div>
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">客户与外部</span><span class="v">客户需求对接 · 现场交付 · 展会与媒体展示</span></div>
+        <div class="cap__item"><span class="cap__dot"></span><span class="k">数字化提效</span><span class="v">Python 数据处理 · LLM Agent（BOM 校验）· 产线数据采集/可视化（GitHub 开源）</span></div>
+      </div>
+    </section>
+
+    <!-- 03 工作经历 -->
+    <section class="sec">
+      <div class="sec__head"><span class="sec__no">03</span><span class="sec__title">工作经历</span><span class="sec__en">Experience</span></div>
+
+      <div class="job">
+        <div class="job__top">
+          <div><span class="job__co">苏州汇川技术有限公司</span><span class="job__role">电气工程师 → 项目技术负责人</span></div>
+          <div class="job__date">2022.07 — 2025.12</div>
+        </div>
+        <ul class="bul">
+          <li>作为<b>项目技术负责人</b>主导 2 条千万级驱动/电机自动化产线：拆解里程碑与节点计划、跟踪设计/采购/装配/调试进度，编审电气选型与 BOM 控制成本，组织 FAT/SAT 与验收；能评审机械/电气图纸，负责 PLC、伺服、机器人程序与现场联调。</li>
+          <li>主导 <b>AMR &amp; COBOT 复合机器人</b>产品：从方案设计到落地交付全程负责，跨机械/软件/供应商协同，产品作为动态演示装置亮相湾芯展 / HKPCB，获多家行业媒体报道，实现公司该产品首台套。</li>
+          <li>建立<b>调试与验收规范</b>：负责 EPLAN、控制柜布局选型、PLC/HMI/伺服/变频及工业通信联调，沉淀可复用的调试与异常定位方法。</li>
+          <li>牵头<b>现场问题闭环</b>：组织制程、设备、质量团队解决装配、锁附、涂胶、压装、测试、包装全工艺问题，完成工艺适配与设备验证。</li>
+          <li>以 FTA / RCA / FMEA / MTBF-MTTR 等方法做可靠性改善，通过预防性维护与节拍、电气方案优化降低故障率与停机时间，提升 OEE。</li>
+          <li>负责电气选型与 BOM 编制/审核；牵头自研<b>电气 BOM 智能校验 Agent</b>（LLM + 设计标准校验），识别选型错误、缺项、重复项，获公司 InoAI 创新大赛优胜奖；<b>2024 年度绩效 A</b>。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <div class="pager">P.<b>01</b> / 02</div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page" id="p2">
+  <div class="pad" style="padding-top:5mm;">
+
+    <!-- 03 续：其余经历 -->
+    <div class="cont"><span>03 / Experience · 续</span></div>
+
+    <div class="job">
+      <div class="job__top">
+        <div><span class="job__co">独立交付项目</span><span class="job__role">独立负责人</span></div>
+        <div class="job__date">2026.01 — 2026.07</div>
+      </div>
+      <ul class="bul">
+        <li>独立承接并交付<b>「酶标仪数据处理自动化工具」</b>：对接客户需求、界定范围与验收标准，打通数据读取、计算、绘图、报告生成全流程，单次处理由约 300 分钟压缩至 <b>10 分钟以内</b>，已交付客户使用，并沉淀为可复用 AI Skill 包。</li>
+        <li>系统学习项目管理方法与 LLM/Agent 开发，补强数据与自动化工具能力，反哺项目执行效率。</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job__top">
+        <div><span class="job__co">苏州汇川技术有限公司</span><span class="job__role">PLC 调试外协</span></div>
+        <div class="job__date">2026.07 — 至今（服务期至 2026.12）</div>
+      </div>
+      <ul class="bul">
+        <li>承接智能工厂 PLC 调试与现场问题闭环，独立负责问题定位与解决，保障产线稳定运行，持续保持对设备、工艺与数据链路的现场理解。</li>
+      </ul>
+    </div>
+
+    <!-- 04 代表项目 -->
+    <section class="sec">
+      <div class="sec__head"><span class="sec__no">04</span><span class="sec__title">代表项目</span><span class="sec__en">Key Projects</span></div>
+      <div class="proj">
+        <div class="card">
+          <div class="card__no">P.01 · 项目技术负责人</div>
+          <h4>千万级自动化产线群</h4>
+          <div class="role">GL20 / 岳阳 60·180 / SV660-AB / KD26 等</div>
+          <p>需求澄清与方案评估、节点计划与跟踪、成本与 BOM 控制、跨部门协同、现场联调与验收。作为项目技术负责人<b>交付 2 条千万级产线</b>，多条线体顺利投产。</p>
+        </div>
+        <div class="card teal">
+          <div class="card__no">P.02 · 技术负责人（0→1）</div>
+          <h4>AMR &amp; COBOT 复合机器人</h4>
+          <div class="role">公司首台套</div>
+          <p>方案设计 → 选型 → 联调部署 → 外部展示，主导机械/软件/供应商跨团队协作。<b>多场景落地、湾芯展 / HKPCB 首秀、媒体报道。</b></p>
+        </div>
+        <div class="card">
+          <div class="card__no">P.03 · 发起主导</div>
+          <h4>电气 BOM 智能校验 Agent</h4>
+          <div class="role">LLM + 规则校验</div>
+          <p>需求定义、校验规则设计（设计规范 + 历史错误模式）、工具封装。实际投入使用，<b>提效提准，获 InoAI 优胜奖。</b></p>
+        </div>
+        <div class="card teal">
+          <div class="card__no">P.04 · 独立负责人</div>
+          <h4>酶标仪自动化工具</h4>
+          <div class="role">客户交付</div>
+          <p>需求 → 范围 → 交付全流程独立负责。<b>单次 300 → 10 分钟</b>，交付客户使用，沉淀为可复用工具。</p>
+        </div>
+        <div class="card teal">
+          <div class="card__no">P.05 · 开源项目</div>
+          <h4>CT 节拍波形监视器</h4>
+          <div class="role">产线数字化 · 独立交付</div>
+          <p>产线节拍实时监视：OPC UA 采集、实时波形/报警/OEE、9 Sheet Excel 报表；需求 → 方案 → 部署 → 发布独立交付，单 EXE 零数据库部署。<a href="https://github.com/RayWang1996/ct-cycle-monitor" target="_blank" rel="noopener">GitHub 开源 v1.0</a></p>
+        </div>
+        <div class="card">
+          <div class="card__no">P.06 · 开源项目</div>
+          <h4>涂胶路线生成器</h4>
+          <div class="role">涂胶工艺 · 机器人程序</div>
+          <p>涂胶工艺工具化：照片描边 → 蛇形/回型/混合填充 + 螺钉孔避让 → 汇川 IR 机器人 .pro 子程序；单文件 EXE。<a href="https://github.com/RayWang1996/coating-path-generator" target="_blank" rel="noopener">GitHub 开源 v2.0</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 教育 -->
+    <section class="sec">
+      <div class="sec__head"><span class="sec__no">05</span><span class="sec__title">教育背景</span><span class="sec__en">Education</span></div>
+      <div class="edu">
+        <div class="edu__item">
+          <div class="edu__top"><span class="edu__school">广东工业大学</span><span class="edu__badge">M.Sc.</span></div>
+          <div class="edu__deg">机械工程 · 硕士　<span class="edu__date">2019.09 — 2022.06</span></div>
+          <p>省部共建精密电子制造技术与装备国家重点实验室；学位课加权平均 82。硕士课题「超大深径比深小孔电解加工」：从零搭建实验平台与上位机，DOE 参数优化，发表期刊论文 3 篇。</p>
+        </div>
+        <div class="edu__item">
+          <div class="edu__top"><span class="edu__school">北京理工大学珠海学院</span><span class="edu__badge copper">B.Eng.</span></div>
+          <div class="edu__deg">机械工程 · 学士　<span class="edu__date">2014.09 — 2018.06</span></div>
+          <p>工业自动化学院；GPA 3.43 / 4.5。本科项目「汽车连杆裂断机床研制与改进」：机械 / 电气 / PLC 综合，STM32 + IoT 故障监测。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 技能 -->
+    <section class="sec">
+      <div class="sec__head"><span class="sec__no">06</span><span class="sec__title">专业技能</span><span class="sec__en">Skills</span></div>
+      <div class="skillrow"><div class="sk">项目管理</div>
+        <div class="chips"><span class="chip">项目计划与节点</span><span class="chip">里程碑跟踪</span><span class="chip">成本/BOM 控制</span><span class="chip">跨部门协同</span><span class="chip">现场问题闭环</span><span class="chip">风险管理（FMEA/FTA/RCA）</span><span class="chip">验收与复盘</span></div>
+      </div>
+      <div class="skillrow"><div class="sk">工程技术</div>
+        <div class="chips"><span class="chip">图纸评审 · EPLAN · 控制柜选型</span><span class="chip">PLC（汇川/西门子/三菱）</span><span class="chip">HMI / 伺服 / 变频</span><span class="chip">工业机器人 / 协作臂 / AMR</span><span class="chip">EtherCAT · Modbus · CANopen · Profinet</span><span class="chip">工艺：装配/锁附/涂胶/压装/测试/包装</span><span class="chip">质量：5 工具 7 手法 · 精益</span></div>
+      </div>
+      <div class="skillrow"><div class="sk">数字化</div>
+        <div class="chips"><span class="chip">Python（Pandas/NumPy）</span><span class="chip">LLM Agent（Claude Code / MCP / tool calling）</span><span class="chip">数据可视化 / 自动化报表</span><span class="chip">IoT 数据采集</span></div>
+      </div>
+      <div class="skillrow"><div class="sk">认证</div>
+        <div class="chips"><span class="chip">CDA 数据分析师一级</span><span class="chip">全国 CAD 二级</span><span class="chip">计算机二级</span><span class="chip">CET-4</span><span class="chip">普通话二级甲等</span></div>
+      </div>
+    </section>
+
+    <!-- 07 荣誉 & 其他 -->
+    <section class="sec">
+      <div class="sec__head"><span class="sec__no">07</span><span class="sec__title">荣誉与其他</span><span class="sec__en">Honors &amp; More</span></div>
+      <div class="two">
+        <div class="mini">
+          <h5>荣誉与证书</h5>
+          <ul>
+            <li>汇川技术 InoAI 创新大赛优胜奖</li>
+            <li>汇川技术 2024 年度绩效 A</li>
+            <li>发表期刊论文 3 篇</li>
+            <li>CDA 一级 / CAD 二级 / 计算机二级 / CET-4</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h5>带教与技术表达</h5>
+          <ul>
+            <li>考研专业课辅导（2019—2021）：机械设计 / 机械原理 / 工程力学；辅导 8 人，4 人考入广东工业大学、1 人考入华南理工大学硕士</li>
+            <li>擅长把复杂技术讲清楚，转化为一线可执行的语言</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="pager">P.<b>02</b> / 02</div>
+</div>
+
+</body>
+</html>
